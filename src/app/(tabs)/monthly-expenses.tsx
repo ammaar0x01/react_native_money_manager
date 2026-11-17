@@ -14,6 +14,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
+import Head from 'expo-router/head';
 
 import {
   CATEGORIES,
@@ -42,6 +43,7 @@ import { stylesExpensesHistory as monthStyles } from "@/styles/expensesHistory.s
 
 const CURRENT_MONTH_KEY = getMonthKey();
 const MONTHLY_BUDGETS_MAP_KEY = "monthly_budgets_map";
+
 
 export default function MonthlyExpensesView() {
   const { width } = useWindowDimensions();
@@ -339,6 +341,11 @@ const isSpendingMore = yoyDifference > 0;
 // ---
 
   return (
+     <>
+          <Head>
+            <title>Monthly Expenses</title>
+          </Head>
+
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={[styles.outerContainer, { paddingHorizontal: horizontalPadding }]}
@@ -897,6 +904,8 @@ const isSpendingMore = yoyDifference > 0;
         </View>
       </Modal>
     </KeyboardAvoidingView>
+
+    </>
   );
 }
 

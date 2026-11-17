@@ -18,6 +18,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import * as FileSystem from "expo-file-system/legacy";
+import Head from 'expo-router/head';
 
 import { STORAGE_KEYS } from "@/constants/storage";
 import {
@@ -193,36 +194,89 @@ export default function ProfileView() {
     }, [])
   );
 
+  // const ytdSummary = useMemo(() => {
+  //   const currentYear = new Date().getFullYear();
+  //   const yearStart = `${currentYear}-01-01`;
+  //   const today = getTodayInput();
+
+  //   const ytdExpenses = expenses.filter(
+  //     (expense) => expense.date >= yearStart && expense.date <= today
+  //   );
+
+  //   const total = ytdExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+  //   const monthsTracked = new Set(ytdExpenses.map((expense) => expense.date.slice(0, 7))).size;
+
+  //   const topCategory = CATEGORIES.map((category) => ({
+  //     ...category,
+  //     total: ytdExpenses
+  //       .filter((expense) => expense.category === category.key)
+  //       .reduce((sum, expense) => sum + expense.amount, 0),
+  //   }))
+  //     .filter((category) => category.total > 0)
+  //     .sort((a, b) => b.total - a.total)[0];
+
+  //   return {
+  //     year: currentYear,
+  //     total,
+  //     count: ytdExpenses.length,
+  //     monthsTracked,
+  //     averagePerMonth: monthsTracked > 0 ? total / monthsTracked : 0,
+  //     topCategory,
+  //   };
+  // }, [expenses]);
+
+  // newer 
   const ytdSummary = useMemo(() => {
-    const currentYear = new Date().getFullYear();
-    const yearStart = `${currentYear}-01-01`;
-    const today = getTodayInput();
+  const currentYear = new Date().getFullYear();
+  const yearStart = `${currentYear}-01-01`;
+  const today = getTodayInput();
 
-    const ytdExpenses = expenses.filter(
-      (expense) => expense.date >= yearStart && expense.date <= today
-    );
+  const ytdExpenses = expenses.filter(
+    (expense) => expense.date >= yearStart && expense.date <= today
+  );
 
-    const total = ytdExpenses.reduce((sum, expense) => sum + expense.amount, 0);
-    const monthsTracked = new Set(ytdExpenses.map((expense) => expense.date.slice(0, 7))).size;
+  const total = ytdExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const monthsTracked = new Set(ytdExpenses.map((expense) => expense.date.slice(0, 7))).size;
 
-    const topCategory = CATEGORIES.map((category) => ({
-      ...category,
-      total: ytdExpenses
-        .filter((expense) => expense.category === category.key)
-        .reduce((sum, expense) => sum + expense.amount, 0),
-    }))
-      .filter((category) => category.total > 0)
-      .sort((a, b) => b.total - a.total)[0];
+  const topCategory = CATEGORIES.map((category) => ({
+    ...category,
+    total: ytdExpenses
+      .filter((expense) => expense.category === category.key)
+      .reduce((sum, expense) => sum + expense.amount, 0),
+  }))
+    .filter((category) => category.total > 0)
+    .sort((a, b) => b.total - a.total)[0];
 
-    return {
-      year: currentYear,
-      total,
-      count: ytdExpenses.length,
-      monthsTracked,
-      averagePerMonth: monthsTracked > 0 ? total / monthsTracked : 0,
-      topCategory,
-    };
-  }, [expenses]);
+  // All-time calculations across all recorded expenses
+  const allTimeTotal = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const allTimeMonthsTracked = new Set(expenses.map((expense) => expense.date.slice(0, 7))).size;
+
+  const allTimeTopCategory = CATEGORIES.map((category) => ({
+    ...category,
+    total: expenses
+      .filter((expense) => expense.category === category.key)
+      .reduce((sum, expense) => sum + expense.amount, 0),
+  }))
+    .filter((category) => category.total > 0)
+    .sort((a, b) => b.total - a.total)[0];
+
+  return {
+    year: currentYear,
+    total,
+    count: ytdExpenses.length,
+    monthsTracked,
+    averagePerMonth: monthsTracked > 0 ? total / monthsTracked : 0,
+    topCategory,
+    allTime: {
+      total: allTimeTotal,
+      count: expenses.length,
+      monthsTracked: allTimeMonthsTracked,
+      averagePerMonth: allTimeMonthsTracked > 0 ? allTimeTotal / allTimeMonthsTracked : 0,
+      topCategory: allTimeTopCategory,
+    },
+  };
+}, [expenses]);
+
 
   const firstUsedLabel = firstUsedAt ? formatLongDate(firstUsedAt) : "—";
 
@@ -408,6 +462,11 @@ export default function ProfileView() {
   };
 
   return (
+       <>
+                  <Head>
+                    <title>Profile</title>
+                  </Head>
+
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={[styles.outerContainer, { paddingHorizontal: horizontalPadding }]}
@@ -479,7 +538,7 @@ export default function ProfileView() {
             <Text style={styles.memberSince}>Member since {firstUsedLabel}</Text>
           </View>
 
-          {/* Year-to-date spending */}
+          {/* ---Year-to-date spending */}
           <View style={styles.spendingCard}>
             <View style={styles.spendingHeaderRow}>
               <View>
@@ -527,6 +586,56 @@ export default function ProfileView() {
               </View>
             )}
           </View>
+
+{/* --- All-time spending */}
+<View style={styles.spendingCard}>
+  <View style={styles.spendingHeaderRow}>
+    <View>
+      <Text style={styles.spendingLabel}>ALL-TIME SPENDING</Text>
+      <Text style={styles.spendingAmount}>
+        {currencySymbol} {formatAmount(ytdSummary.allTime.total)}
+      </Text>
+    </View>
+
+    <View style={styles.yearBadge}>
+      <Text style={styles.yearBadgeText}>All Time</Text>
+    </View>
+  </View>
+
+  <View style={styles.spendingStatsRow}>
+    <View style={styles.spendingStat}>
+      <Text style={styles.spendingStatValue}>{ytdSummary.allTime.count}</Text>
+      <Text style={styles.spendingStatLabel}>Transactions</Text>
+    </View>
+
+    <View style={styles.spendingDivider} />
+
+    <View style={styles.spendingStat}>
+      <Text style={styles.spendingStatValue}>{ytdSummary.allTime.monthsTracked}</Text>
+      <Text style={styles.spendingStatLabel}>Months tracked</Text>
+    </View>
+
+    <View style={styles.spendingDivider} />
+
+    <View style={styles.spendingStat}>
+      <Text style={styles.spendingStatValue}>
+        {currencySymbol} {formatCompactAmount(ytdSummary.allTime.averagePerMonth)}
+      </Text>
+      <Text style={styles.spendingStatLabel}>Avg / month</Text>
+    </View>
+  </View>
+
+  {ytdSummary.allTime.topCategory && (
+    <View style={styles.topCategoryRow}>
+      <Text style={styles.topCategoryLabel}>Biggest category</Text>
+      <Text style={styles.topCategoryValue}>
+        {ytdSummary.allTime.topCategory.label} · {currencySymbol}{" "}
+        {formatCompactAmount(ytdSummary.allTime.topCategory.total)}
+      </Text>
+    </View>
+  )}
+</View>
+
 
           {/* Profile photo */}
           <View style={styles.sectionCard}>
@@ -678,6 +787,7 @@ export default function ProfileView() {
         </View>
       </Modal>
     </KeyboardAvoidingView>
+    </> 
   );
 }
 

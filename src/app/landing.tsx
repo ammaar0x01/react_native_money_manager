@@ -14,6 +14,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { openBrowserAsync, WebBrowserPresentationStyle } from 'expo-web-browser';
+import Head from 'expo-router/head';
 
 const HERO_IMAGE = require('@/images/hero.jpg');
 
@@ -36,7 +37,6 @@ Your task is to convert the attached spreadsheet data (e.g., Excel/XLSX/CSV) or 
   "exportDate": "[Current ISO Timestamp]",
   "data": {
     "expenses": [ ...array of formatted expense objects... ],
-    "monthlyDummySeeded": true,
     "notes": [ ... ],
     "monthlyBudget": 1500,
     "profile": { ... }
@@ -127,6 +127,11 @@ export default function LandingScreen() {
   };
 
   return (
+       <>
+                  <Head>
+                    <title>Money Manager</title>
+                  </Head>
+
     <View style={styles.container}>
       {/* Sticky landing page navbar */}
       <View style={[styles.navbar, { paddingHorizontal: isDesktop ? 60 : 20 }]}>
@@ -406,8 +411,10 @@ export default function LandingScreen() {
       </View>
       </ScrollView>
     </View>
+    </> 
   );
 }
+
 
 const styles = StyleSheet.create({
   container: {

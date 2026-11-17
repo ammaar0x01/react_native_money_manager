@@ -2,15 +2,15 @@
   "expo": {
     "name": "Money Manager",
     "slug": "money-manager",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
 
-    "icon": "./assets/icon.jpeg",
+    "icon": "./assets/adaptive-icon.png",
     "scheme": "money-manager",
     "userInterfaceStyle": "automatic",
 
     "ios": {
-      "icon": "./assets/icon.jpeg",
+      "icon": "./assets/icon-splash.png",
       "bundleIdentifier": "com.amm0x01.moneymanager",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -19,14 +19,14 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#050807",
-        "foregroundImage": "./assets/adaptive-icon.png"
+        "foregroundImage": "./assets/icon-splash.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.amm0x01.moneymanager"
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/adaptive-icon.png"
     },
     "plugins": [
       "expo-router",
@@ -34,12 +34,12 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#050807",
-          "image": "./assets/splash-icon.jpeg",
+          "image": "./assets/adaptive-icon.png",
           "imageWidth": 140,
           "resizeMode": "contain",
           "dark": {
             "backgroundColor": "#000000",
-            "image": "./assets/splash-icon.jpeg"
+            "image": "./assets/adaptive-icon.png"
           }
         }
       ],

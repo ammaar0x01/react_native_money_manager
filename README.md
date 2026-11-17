@@ -2,7 +2,7 @@
 
 - Started: 2026-10-29
 - Updated: 2026-11-17
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: DONE
 ---
 

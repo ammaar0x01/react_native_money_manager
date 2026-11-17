@@ -1,5 +1,5 @@
-# Money Manager
----
+# Money Manager: User Documentation
+
 
 ## Notes
 - This app uses Expo 57 

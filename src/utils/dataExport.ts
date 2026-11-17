@@ -19,20 +19,34 @@ export interface BackupData {
 
 export interface BackupFile {
   app: "Money Manager";
-  version: "1.1";
+  version: "1.2";
   exportDate: string;
   data: Record<string, unknown>;
 }
 
-export interface ImportData {
+// export interface ImportData {
+//   expenses?: Expense[];
+//   monthlyBudget?: number;
+//   currency?: string;
+//   profile?: Record<string, unknown>;
+//   firstUsed?: string;
+//   monthlyDummySeeded?: boolean;
+//   notes?: unknown[];
+// }
+
+// newer
+export type ImportData = {
   expenses?: Expense[];
+  allTimeSpending?: number;
+  yearlySpending?: Record<string, number>;
   monthlyBudget?: number;
   currency?: string;
   profile?: Record<string, unknown>;
   firstUsed?: string;
   monthlyDummySeeded?: boolean;
   notes?: unknown[];
-}
+};
+
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -70,10 +84,48 @@ export const escapeXml = (value: string): string =>
  * Builds the JSON backup file. Empty/unknown values are omitted so a fresh
  * install does not export `null` fields that look like invalid data on import.
  */
+// export const createBackupFile = (data: BackupData): BackupFile => {
+//   const payload: Record<string, unknown> = {
+//     expenses: data.expenses,
+//     // monthlyDummySeeded: data.monthlyDummySeeded,
+//     notes: data.notes,
+//   };
+
+//   if (data.monthlyBudget !== null) payload.monthlyBudget = data.monthlyBudget;
+//   if (data.currency !== null) payload.currency = data.currency;
+//   if (data.profile !== null) payload.profile = data.profile;
+//   if (data.firstUsed !== null) payload.firstUsed = data.firstUsed;
+
+//   return {
+//     app: "Money Manager",
+//     version: "1.1",
+//     exportDate: new Date().toISOString(),
+//     data: payload,
+//   };
+// };
+
+// --- newer
 export const createBackupFile = (data: BackupData): BackupFile => {
+  const allTimeSpending = Number(
+    data.expenses.reduce((sum, expense) => sum + expense.amount, 0).toFixed(2)
+  );
+
+  const yearlySpending = data.expenses.reduce<Record<string, number>>(
+    (acc, expense) => {
+      const year = expense.date.slice(0, 4);
+      if (/^\d{4}$/.test(year)) {
+        acc[year] = Number(((acc[year] ?? 0) + expense.amount).toFixed(2));
+      }
+      return acc;
+    },
+    {}
+  );
+
   const payload: Record<string, unknown> = {
     expenses: data.expenses,
-    monthlyDummySeeded: data.monthlyDummySeeded,
+    allTimeSpending,
+    yearlySpending,
+    // monthlyDummySeeded: data.monthlyDummySeeded,
     notes: data.notes,
   };
 
@@ -84,11 +136,12 @@ export const createBackupFile = (data: BackupData): BackupFile => {
 
   return {
     app: "Money Manager",
-    version: "1.1",
+    version: "1.2",
     exportDate: new Date().toISOString(),
     data: payload,
   };
 };
+
 
 export const buildCsv = (expenses: Expense[], currency: string | null): string => {
   const header = ["Date", "Title", "Category", "Amount", "Currency", "Note"];
@@ -213,6 +266,113 @@ export const buildXls = (backup: BackupData): string => {
  * Accepts the current Money Manager backup format and the older flat format
  * (notes / currency at the top level). Coerces legacy string IDs into sequential numbers.
  */
+// export const normalizeImport = (parsed: unknown): ImportData => {
+//   if (!isRecord(parsed)) {
+//     throw new Error("The selected file does not contain a JSON object.");
+//   }
+
+//   const source = isRecord(parsed.data) ? parsed.data : parsed;
+//   const knownKeys = [
+//     "expenses",
+//     "monthlyBudget",
+//     "currency",
+//     "profile",
+//     "firstUsed",
+//     "monthlyDummySeeded",
+//     "notes",
+//   ];
+
+//   if (!knownKeys.some((key) => key in source)) {
+//     throw new Error("This does not look like a Money Manager backup.");
+//   }
+
+//   const data: ImportData = {};
+
+//   if ("expenses" in source && source.expenses !== null) {
+//     if (!Array.isArray(source.expenses)) {
+//       throw new Error("The backup contains invalid expense entries.");
+//     }
+
+//     const normalizedExpenses = source.expenses.map((item, index) => {
+//       if (!isRecord(item)) return item;
+
+//       const numericId =
+//         typeof item.id === "number" && Number.isFinite(item.id)
+//           ? item.id
+//           : typeof item.id === "string" && /^\d+$/.test(item.id.trim())
+//           ? Number(item.id.trim())
+//           : index + 1;
+
+//       return {
+//         ...item,
+//         id: numericId,
+//       };
+//     });
+
+//     if (!normalizedExpenses.every(isExpense)) {
+//       throw new Error("The backup contains invalid expense entries.");
+//     }
+
+//     data.expenses = normalizedExpenses;
+//   }
+
+//   if ("monthlyBudget" in source && source.monthlyBudget !== null) {
+//     if (
+//       typeof source.monthlyBudget !== "number" ||
+//       !Number.isFinite(source.monthlyBudget) ||
+//       source.monthlyBudget <= 0
+//     ) {
+//       throw new Error("The backup contains an invalid monthly budget.");
+//     }
+//     data.monthlyBudget = source.monthlyBudget;
+//   }
+
+//   if ("currency" in source && source.currency !== null) {
+//     if (typeof source.currency !== "string" || !source.currency.trim()) {
+//       throw new Error("The backup contains an invalid currency setting.");
+//     }
+//     data.currency = source.currency;
+//   }
+
+//   if ("profile" in source && source.profile !== null) {
+//     if (!isRecord(source.profile)) {
+//       throw new Error("The backup contains an invalid profile.");
+//     }
+//     data.profile = source.profile;
+//   }
+
+//   if ("firstUsed" in source && source.firstUsed !== null) {
+//     if (typeof source.firstUsed !== "string") {
+//       throw new Error("The backup contains an invalid first-use date.");
+//     }
+//     data.firstUsed = source.firstUsed;
+//   }
+
+//   if ("monthlyDummySeeded" in source) {
+//     data.monthlyDummySeeded = source.monthlyDummySeeded === true;
+//   }
+
+//   if ("notes" in source && source.notes !== null) {
+//     if (!Array.isArray(source.notes)) {
+//       throw new Error("The backup contains invalid notes data.");
+//     }
+//     data.notes = source.notes;
+//   }
+
+//   if (Object.keys(data).length === 0) {
+//     throw new Error("The backup does not contain anything to import.");
+//   }
+
+//   return data;
+// };
+
+// newer
+/**
+ * IMPORT FEATURE
+ * ==============
+ * Accepts the current Money Manager backup format and the older flat format
+ * (notes / currency at the top level). Coerces legacy string IDs into sequential numbers.
+ */
 export const normalizeImport = (parsed: unknown): ImportData => {
   if (!isRecord(parsed)) {
     throw new Error("The selected file does not contain a JSON object.");
@@ -221,6 +381,8 @@ export const normalizeImport = (parsed: unknown): ImportData => {
   const source = isRecord(parsed.data) ? parsed.data : parsed;
   const knownKeys = [
     "expenses",
+    "allTimeSpending",
+    "yearlySpending",
     "monthlyBudget",
     "currency",
     "profile",
@@ -261,6 +423,32 @@ export const normalizeImport = (parsed: unknown): ImportData => {
     }
 
     data.expenses = normalizedExpenses;
+  }
+
+  if ("allTimeSpending" in source && source.allTimeSpending !== null) {
+    if (
+      typeof source.allTimeSpending !== "number" ||
+      !Number.isFinite(source.allTimeSpending) ||
+      source.allTimeSpending < 0
+    ) {
+      throw new Error("The backup contains an invalid all-time spending total.");
+    }
+    data.allTimeSpending = source.allTimeSpending;
+  }
+
+  if ("yearlySpending" in source && source.yearlySpending !== null) {
+    if (!isRecord(source.yearlySpending)) {
+      throw new Error("The backup contains invalid yearly spending totals.");
+    }
+
+    const validYearly: Record<string, number> = {};
+    for (const [year, total] of Object.entries(source.yearlySpending)) {
+      if (typeof total !== "number" || !Number.isFinite(total) || total < 0) {
+        throw new Error(`Invalid spending total for year ${year}.`);
+      }
+      validYearly[year] = total;
+    }
+    data.yearlySpending = validYearly;
   }
 
   if ("monthlyBudget" in source && source.monthlyBudget !== null) {

@@ -27,7 +27,6 @@ import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import { Analytics } from "@/components/analytics";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { stylesLayout as styles } from "../_layout.styles";
-import { checkAndPromptWeeklyBackup } from "@/utils/dataBackup";
 // ----------------------------------
 
 if (Platform.OS !== "web") {

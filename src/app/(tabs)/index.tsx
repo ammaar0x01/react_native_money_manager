@@ -14,6 +14,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
+import Head from 'expo-router/head';
 
 import {
   CATEGORIES,
@@ -71,11 +72,24 @@ export default function ExpensesView() {
 
           if (!mounted) return;
 
-          setExpenses(loadedExpenses);
+          // Filter to only include transactions from the start of the current year
+          const currentYear = new Date().getFullYear();
+          const yearStart = `${currentYear}-01-01`;
+          const thisYearExpenses = loadedExpenses.filter(
+            (expense) => expense.date >= yearStart
+          );
+
+          setExpenses(thisYearExpenses);
           setMonthlyBudget(loadedBudget);
           setBudgetInput(String(loadedBudget));
           setCurrencySymbol(loadedCurrency);
-        } catch (error) {
+
+          // setExpenses(loadedExpenses);
+          // setMonthlyBudget(loadedBudget);
+          // setBudgetInput(String(loadedBudget));
+          // setCurrencySymbol(loadedCurrency);
+        } 
+        catch (error) {
           console.error("Failed to load expense data", error);
         }
       };
@@ -257,6 +271,11 @@ export default function ExpensesView() {
   };
 
   return (
+    <>
+      <Head>
+        <title>Money Manager</title>
+      </Head>
+
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={[styles.outerContainer, { paddingHorizontal: horizontalPadding }]}
@@ -276,7 +295,7 @@ export default function ExpensesView() {
           {/* Summary */}
           <View style={styles.summaryCard}>
             <View style={styles.summaryTopRow}>
-              <Text style={styles.summaryLabel}>TOTAL SPENT</Text>
+              <Text style={styles.summaryLabel}>SPENDINGS FOR THIS YEAR</Text>
               <Pressable style={styles.budgetEditButton} onPress={openBudgetModal}>
                 <Ionicons name="options-outline" size={14} color="#D1FAE5" />
                 <Text style={styles.budgetEditText}>Budget</Text>
@@ -632,6 +651,7 @@ export default function ExpensesView() {
         </View>
       </Modal>
     </KeyboardAvoidingView>
+  </>
   );
 }
 
