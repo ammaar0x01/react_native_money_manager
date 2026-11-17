@@ -1,4 +1,3 @@
-
 import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -415,6 +414,7 @@ export default function ProfileView() {
     >
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.contentWrapper}>
+       
           {/* Header */}
           <View style={styles.headerContainer}>
             <View style={{ flex: 1 }}>
@@ -423,16 +423,6 @@ export default function ProfileView() {
                 Your account details and spending at a glance.
               </Text>
             </View>
-
-            {/* <Pressable
-              style={styles.headerSettingsButton}
-              onPress={() => router.push("/settings" as any)}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel="App settings"
-            >
-              <Ionicons name="settings-outline" size={22} color="#4B5563" />
-            </Pressable> */}
           </View>
 
           {/* Profile hero */}

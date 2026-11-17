@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -17,9 +16,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { SafeAreaView } from 'react-native-safe-area-context';
 
-// import { GlobalStyles } from '@/global.styles';
 import { stylesNotes as styles } from '@/styles/notes.styles';
 // ----------------------------------------------
 
@@ -152,7 +149,6 @@ export default function NotesScreen() {
     const horizontalPadding = width >= 768 ? 40 : 20;
 
   return (
-    // <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView 
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={[styles.outerContainer, { paddingHorizontal: horizontalPadding }]}
@@ -291,9 +287,8 @@ export default function NotesScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-
-    {/* </SafeAreaView> */}
     </View>
+ 
     </ScrollView> 
     </KeyboardAvoidingView>
   );

@@ -27,11 +27,11 @@ import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import { Analytics } from "@/components/analytics";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { stylesLayout as styles } from "../_layout.styles";
+import { checkAndPromptWeeklyBackup } from "@/utils/dataBackup";
 // ----------------------------------
 
 if (Platform.OS !== "web") {
   SplashScreen.preventAutoHideAsync().catch(() => {
-    // Splash screen was already prevented/hidden during fast refresh.
   });
 }
 
@@ -42,8 +42,6 @@ interface NavItemProps {
   activePath: string;
   onPress: () => void;
 }
-
-// backgroundColor: '#95f376',
 
 function SidebarIcon({ icon, label, path, activePath, onPress }: NavItemProps) {
   const [hovered, setHovered] = useState(false);
@@ -101,6 +99,8 @@ function SidebarIcon({ icon, label, path, activePath, onPress }: NavItemProps) {
   );
 }
 
+
+// === MAIN
 export default function Layout() {
   const colorScheme = useColorScheme();
   const insets = useSafeAreaInsets();
@@ -109,12 +109,6 @@ export default function Layout() {
   const pathname = usePathname();
 
   const isLandingPage = pathname === "/landing";
-
-  // const isLoginScreen = pathname === '/login';
-  // const isLoginScreen1 = pathname === '/login1';
-  // const isSignUpScreen = pathname === '/signup';
-  // const isForgotPassword = pathname === '/forgot-password'
-
   const isWeb = Platform.OS === "web";
   const isDesktop = isWeb && width >= 768;
   const isWebMobile = isWeb && width < 768;
@@ -203,26 +197,15 @@ export default function Layout() {
               zIndex: 50,
             }}
           >
-            {/* <View style={{ backgroundColor: '#95f376', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, zIndex: 50 }}> */}
-
-            {/* <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 18 }}>Money Manager</Text> */}
-            {/* <Text style={{ color: '#95f376', fontWeight: '700', fontSize: 18 }}>Money Manager</Text> */}
-
             <TouchableOpacity
-              // onPress={() => setIsSearching(true)}
               onPress={() => { 
                 router.push("/landing" as any)
-                // setMobileMenuOpen(!mobileMenuOpen)
                 setMobileMenuOpen(false)
 
               }}
-              // onPress={() => setMobileMenuOpen(!mobileMenuOpen)}
 
               style={styles.iconButton}
             >
-              {/* <Ionicons name="settings-outline" size={24} color="white" /> */}
-
-              {/* <Text style={styles.brandMain}>Money Manager</Text> */}
               <Text
                 style={{ color: "#95f376", fontWeight: "700", fontSize: 18 }}
               >
@@ -335,10 +318,6 @@ export default function Layout() {
               >
                 <Octicons name="arrow-left" size={22} color="white" />
               </TouchableOpacity>
-
-              {/* <TouchableOpacity onPress={() => router.push('/about' as any)} style={{ padding: 10, borderRadius: 12 }}>
-      <Octicons name="arrow-left" size={22} color="white" />
-    </TouchableOpacity> */}
             </View>
           )}
 
@@ -447,8 +426,6 @@ export default function Layout() {
 
               {/* === Hidden auxiliary screens so they don't generate bottom tab buttons */}
               <Tabs.Screen name="landing" options={{ href: null }} />
-              {/* <Tabs.Screen name="settings" options={{ href: null }} />  */}
-
             </Tabs>
           </View>
         </View>
