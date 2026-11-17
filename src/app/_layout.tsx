@@ -16,21 +16,24 @@ import {
   TouchableOpacity,
   Text,
   Pressable,
-  TextInput,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons, MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
-import { useFonts } from "expo-font";
+import { Ionicons, Octicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 // ----------------------------------
 
+import "@/global";
 import { AnimatedSplashOverlay } from "@/components/animated-icon";
+import { Analytics } from "@/components/analytics";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { stylesLayout as styles } from "../_layout.styles";
-import { Analytics } from '@vercel/analytics/react';
 // ----------------------------------
 
-SplashScreen.preventAutoHideAsync();
+if (Platform.OS !== "web") {
+  SplashScreen.preventAutoHideAsync().catch(() => {
+    // Splash screen was already prevented/hidden during fast refresh.
+  });
+}
 
 interface NavItemProps {
   icon: React.ReactNode;
@@ -105,7 +108,7 @@ export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const islandingPage = pathname === "/landing";
+  const isLandingPage = pathname === "/landing";
 
   // const isLoginScreen = pathname === '/login';
   // const isLoginScreen1 = pathname === '/login1';
@@ -187,7 +190,7 @@ export default function Layout() {
        {/* ... */}
 
         {/* Web Mobile Top Bar */}
-        {isWebMobile && !islandingPage && (
+        {isWebMobile && !isLandingPage && (
           // !isAboutPage && !isLoginScreen && !isLoginScreen1 && !isSignUpScreen && !isForgotPassword
           <View
             style={{
@@ -291,7 +294,7 @@ export default function Layout() {
           }}
         >
           {/* Desktop Web Sidebar */}
-          {isDesktop && !islandingPage && (
+          {isDesktop && !isLandingPage && (
             // && !isAboutPage && !isLoginScreen && !isLoginScreen1 && !isSignUpScreen && !isForgotPassword
             <View
               style={{
@@ -445,8 +448,6 @@ export default function Layout() {
               {/* === Hidden auxiliary screens so they don't generate bottom tab buttons */}
               <Tabs.Screen name="landing" options={{ href: null }} />
               {/* <Tabs.Screen name="settings" options={{ href: null }} />  */}
-
-              <Tabs.Screen name="ignore/_layout-older" options={{ href: null }} /> 
 
             </Tabs>
           </View>

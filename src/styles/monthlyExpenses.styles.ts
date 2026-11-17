@@ -362,12 +362,20 @@ export const stylesMonthly = StyleSheet.create({
     backgroundColor: "#F9FAFB",
     borderWidth: 1,
     borderColor: "#E5E7EB",
+  // borderColor: "#1aaa00", // Highlights with your app's green accent color on focus
+
     borderRadius: 10,
     paddingHorizontal: 14,
     height: 46,
     fontSize: 15,
     color: "#111827",
   },
+
+//   textInputFocused: {
+//   borderColor: "#1aaa00", // Highlights with your app's green accent color on focus
+//   backgroundColor: "#FFFFFF",
+// },
+
   amountInput: {
     fontSize: 20,
     fontWeight: "700",

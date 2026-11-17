@@ -1038,9 +1038,12 @@ import {
   Image,
   useWindowDimensions,
   Platform,
+  StyleProp,
+  ViewStyle,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
+import { openBrowserAsync, WebBrowserPresentationStyle } from 'expo-web-browser';
 
 const HERO_IMAGE = require('@/images/hero.jpg');
 
@@ -1048,9 +1051,9 @@ const CHATBOT_PROMPT = `You are a data transformation assistant for "Money Manag
 
 Your task is to convert the attached spreadsheet data (e.g., Excel/XLSX/CSV) or raw text into a valid JSON backup file that matches the exact schema and keys of the app's official JSON format.
 
-### 📋 Rules & Constraints:
+### Rules & Constraints:
 1. DO NOT add any extra root keys or custom fields to individual expense objects. Every expense entry must only use these exact keys:
-   - "id": string (e.g., unique timestamp or sequential string)
+   - "id": number (starting at 1, and ascending)
    - "title": string (the description of the expense)
    - "amount": number (numeric value, formatted to 2 decimal places where appropriate)
    - "category": string (must be one of: "Food", "Transport", "Bills", "Shopping", "Entertainment", "Health")
@@ -1072,6 +1075,46 @@ Your task is to convert the attached spreadsheet data (e.g., Excel/XLSX/CSV) or 
 
 3. If categories are missing or unspecified in the source file, infer the most logical category from the transaction description using the allowed categories list ("Food", "Transport", "Bills", "Shopping", "Entertainment", "Health").
 4. Output ONLY valid JSON code inside a code block without any conversational filler or markdown explanations outside the code block.`;
+
+const DOWNLOAD_URL =
+  'https://github.com/ammaar0x01/react_native_money_manager/releases/tag/release-v1-0-0';
+
+type HoverPressableProps = {
+  onPress?: () => void;
+  style?: StyleProp<ViewStyle>;
+  hoverStyle?: StyleProp<ViewStyle>;
+  pressedStyle?: StyleProp<ViewStyle>;
+  children: React.ReactNode;
+  accessibilityLabel?: string;
+};
+
+function HoverPressable({
+  onPress,
+  style,
+  hoverStyle,
+  pressedStyle,
+  children,
+  accessibilityLabel,
+}: HoverPressableProps) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      style={({ pressed }) => [
+        style,
+        hovered && hoverStyle,
+        pressed && pressedStyle,
+      ]}
+    >
+      {children}
+    </Pressable>
+  );
+}
 
 export default function LandingScreen() {
   const scrollViewRef = useRef<ScrollView>(null);
@@ -1100,15 +1143,22 @@ export default function LandingScreen() {
     setTimeout(() => setCopiedPrompt(false), 2500);
   };
 
+  const openDownload = async () => {
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined') {
+        window.open(DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+
+    await openBrowserAsync(DOWNLOAD_URL, {
+      presentationStyle: WebBrowserPresentationStyle.AUTOMATIC,
+    });
+  };
+
   return (
-    // <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
-
-      <ScrollView 
-        style={styles.container}
-         ref={scrollViewRef} 
-         contentContainerStyle={styles.scrollContent}>
-
-      {/* Navbar */}
+    <View style={styles.container}>
+      {/* Sticky landing page navbar */}
       <View style={[styles.navbar, { paddingHorizontal: isDesktop ? 60 : 20 }]}>
         <View style={styles.brandContainer}>
           <View>
@@ -1117,14 +1167,23 @@ export default function LandingScreen() {
           </View>
         </View>
 
-        <Pressable
+        <HoverPressable
           style={styles.navLaunchButton}
+          hoverStyle={styles.navLaunchButtonHover}
+          pressedStyle={styles.navLaunchButtonPressed}
+          accessibilityLabel="Open the Money Manager app"
           onPress={() => router.replace('/' as any)}
         >
           <Text style={styles.navLaunchButtonText}>Go to App</Text>
           <Ionicons name="arrow-forward" size={16} color="#FFFFFF" style={{ marginLeft: 6 }} />
-        </Pressable>
+        </HoverPressable>
       </View>
+
+      <ScrollView
+        ref={scrollViewRef}
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
 
       {/* Hero Section */}
       <View style={[styles.heroSection, { paddingHorizontal: isDesktop ? 60 : 20 }]}>
@@ -1146,34 +1205,38 @@ export default function LandingScreen() {
           </Text>
 
           <View style={styles.heroButtonsRow}>
-            <Pressable
+            <HoverPressable
               style={styles.primaryButton}
+              hoverStyle={styles.primaryButtonHover}
+              pressedStyle={styles.primaryButtonPressed}
+              accessibilityLabel="Start tracking expenses for free"
               onPress={() => router.replace('/' as any)}
             >
               <Text style={styles.primaryButtonText}>Start Tracking Free</Text>
               <Ionicons name="arrow-forward" size={18} color="#2e2d01" style={{ marginLeft: 8 }} />
-            </Pressable>
+            </HoverPressable>
 
-            <Pressable
+            <HoverPressable
               style={styles.secondaryButton}
+              hoverStyle={styles.secondaryButtonHover}
+              pressedStyle={styles.secondaryButtonPressed}
+              accessibilityLabel="Open the monthly report"
               onPress={() => router.replace('/monthly-expenses' as any)}
             >
               <Ionicons name="calendar-outline" size={18} color="#1F2937" style={{ marginRight: 8 }} />
               <Text style={styles.secondaryButtonText}>Monthly Report</Text>
-            </Pressable>
+            </HoverPressable>
 
-            <Pressable
+            <HoverPressable
               style={styles.secondaryButton}
-              onPress={() =>
-                router.navigate(
-                  // 'https://drive.google.com/file/d/1hgvogx96te_PFWREDEVsA9MonQcxkLPn/view?usp=drive_link' as any
-                  'https://github.com/ammaar0x01/react_native_money_manager/releases/tag/release-v1-0-0' as any 
-                )
-              }
+              hoverStyle={styles.secondaryButtonHover}
+              pressedStyle={styles.secondaryButtonPressed}
+              accessibilityLabel="Download the Android app"
+              onPress={openDownload}
             >
               <Ionicons name="download-outline" size={18} color="#1F2937" style={{ marginRight: 8 }} />
               <Text style={styles.secondaryButtonText}>Download Android App</Text>
-            </Pressable>
+            </HoverPressable>
           </View>
 
           <View style={styles.heroTrustRow}>
@@ -1216,9 +1279,9 @@ export default function LandingScreen() {
 
           {/* Feature 2 */}
           <View style={styles.featureCard}>
-            <Text style={styles.featureCardTitle}>13-month history</Text>
+            <Text style={styles.featureCardTitle}>Expense History</Text>
             <Text style={styles.featureCardDesc}>
-              Switch between this month and the previous 12. Compare totals, spot trends,
+              Switch between this month and expenses from all previous months. Compare totals, spot trends,
               and review past purchases month by month.
             </Text>
           </View>
@@ -1308,14 +1371,14 @@ export default function LandingScreen() {
   "data": {
     "expenses": [
       {
-        "id": "1793460547593",
+        "id": 1,
         "title": "Groceries",
         "amount": 650.00,
         "category": "Food",
         "date": "2026-10-31"
       },
       {
-        "id": "1793460538617",
+        "id": 2,
         "title": "Haircut",
         "amount": 100.00,
         "category": "Shopping",
@@ -1337,11 +1400,11 @@ export default function LandingScreen() {
             </View>
           
           </View>
-  <Pressable
-              style={[
-                styles.copyButton,
-                copiedPrompt && styles.copyButtonActive,
-              ]}
+  <HoverPressable
+              style={[styles.copyButton, copiedPrompt && styles.copyButtonActive]}
+              hoverStyle={copiedPrompt ? undefined : styles.copyButtonHover}
+              pressedStyle={styles.copyButtonPressed}
+              accessibilityLabel="Copy the AI conversion prompt"
               onPress={handleCopyPrompt}
             >
               <Ionicons
@@ -1352,7 +1415,7 @@ export default function LandingScreen() {
               <Text style={[styles.copyButtonText, copiedPrompt && styles.copyButtonTextActive]}>
                 {copiedPrompt ? 'Copied!' : 'Copy Prompt'}
               </Text>
-            </Pressable>
+            </HoverPressable>
 
 
           <Text style={styles.promptSubtitle}>
@@ -1371,7 +1434,8 @@ export default function LandingScreen() {
           © 2026 Money Manager. Built with React Native & Expo.
         </Text>
       </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -1380,19 +1444,26 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
+  scrollView: {
+    flex: 1,
+  },
   scrollContent: {
     flexGrow: 1,
   },
 
-  // --- NAVBAR
+  // --- NAVBAR (sticky)
   navbar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
     backgroundColor: '#b4ff9b',
+    zIndex: 10,
+    shadowColor: '#0B1F16',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 5,
   },
   brandContainer: {
     flexDirection: 'row',
@@ -1418,6 +1489,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 10,
+  },
+  navLaunchButtonHover: {
+    backgroundColor: '#0b4900',
+  },
+  navLaunchButtonPressed: {
+    backgroundColor: '#15803D',
+    transform: [{ scale: 0.98 }],
   },
   navLaunchButtonText: {
     color: '#FFFFFF',
@@ -1503,6 +1581,18 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
   },
+  primaryButtonHover: {
+    backgroundColor: '#7ee85c',
+    shadowColor: '#1aaa00',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 4,
+  },
+  primaryButtonPressed: {
+    backgroundColor: '#6ad94a',
+    transform: [{ scale: 0.98 }],
+  },
   primaryButtonText: {
     color: '#2e2d01',
     fontWeight: '700',
@@ -1515,8 +1605,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     paddingVertical: 14,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+  },
+  secondaryButtonHover: {
+    backgroundColor: '#DCFCE7',
+    shadowColor: '#1aaa00',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  secondaryButtonPressed: {
+    backgroundColor: '#C7F7B5',
+    transform: [{ scale: 0.98 }],
   },
   secondaryButtonText: {
     color: '#1F2937',
@@ -1545,8 +1645,6 @@ const styles = StyleSheet.create({
     minHeight: 300,
     paddingVertical: 50,
     backgroundColor: '#F9FAFB',
-    borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
     marginTop: 40,
   },
   sectionCategory: {
@@ -1576,8 +1674,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     padding: 24,
     borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    shadowColor: '#0B1F16',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    elevation: 2,
   },
   featureCardTitle: {
     fontSize: 18,
@@ -1595,8 +1696,6 @@ const styles = StyleSheet.create({
   importSection: {
     paddingVertical: 60,
     backgroundColor: '#FFFFFF',
-    borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
   },
   importSubtitle: {
     fontSize: 15,
@@ -1619,8 +1718,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#F9FAFB',
     padding: 24,
     borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    shadowColor: '#0B1F16',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.05,
+    shadowRadius: 14,
+    elevation: 2,
   },
   importStepBadge: {
     width: 32,
@@ -1711,18 +1813,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     backgroundColor: '#FFFFFF',
-    maxWidth: 140, 
-
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
+    maxWidth: 140,
     borderRadius: 8,
-    marginBottom: 20, 
+    marginBottom: 20,
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
+  copyButtonHover: {
+    backgroundColor: '#DCFCE7',
+  },
+  copyButtonPressed: {
+    backgroundColor: '#C7F7B5',
+    transform: [{ scale: 0.98 }],
+  },
   copyButtonActive: {
     backgroundColor: '#16A34A',
-    borderColor: '#16A34A',
   },
   copyButtonText: {
     fontSize: 12,
@@ -1736,8 +1841,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
   },
   promptCodeText: {
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
@@ -1750,8 +1853,6 @@ const styles = StyleSheet.create({
   footer: {
     paddingVertical: 30,
     alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
     backgroundColor: '#FFFFFF',
   },
   footerText: {

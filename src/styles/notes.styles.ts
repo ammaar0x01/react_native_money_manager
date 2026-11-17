@@ -70,7 +70,7 @@ export const stylesNotes = StyleSheet.create({
   } as any,
 
   listContainer: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 1,
     paddingBottom: 80,
     paddingTop: 5,
   },
@@ -209,7 +209,9 @@ export const stylesNotes = StyleSheet.create({
   },
   saveButton: {
     flex: 1,
-    backgroundColor: '#007AFF',
+    // backgroundColor: '#007AFF',
+    backgroundColor: '#1aaa00',
+
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',

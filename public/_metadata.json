@@ -5,7 +5,7 @@
     "started": "2026-10-29",
     "updated": "2026-10-31",
     "status": "work-in-progress",
-    "version": "0.1", 
+    "version": "1.2.0", 
     "notes": [
         "Expo version: 57", 
         "Sitemap URL: http://localhost:8081/_sitemap"
@@ -19,6 +19,7 @@
     "tools_used": [
         "Visual Studio Code", 
         "https://gemini.google.com/app",
-        "https://opencode.ai/" 
+        "https://opencode.ai/", 
+        "https://lucide.dev/icons/wallet" 
     ]
 }
