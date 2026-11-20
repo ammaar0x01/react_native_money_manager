@@ -227,7 +227,7 @@ export default function SettingsScreen() {
       currencyRaw,
       profileRaw,
       firstUsedRaw,
-      seededRaw,
+      // seededRaw,
       shoppingRaw,
       notesRaw,
     ] = await Promise.all([
@@ -236,7 +236,7 @@ export default function SettingsScreen() {
       AsyncStorage.getItem(STORAGE_KEYS.currency),
       AsyncStorage.getItem(STORAGE_KEYS.profile),
       AsyncStorage.getItem(STORAGE_KEYS.firstUsed),
-      AsyncStorage.getItem(STORAGE_KEYS.monthlyDummySeeded),
+      // AsyncStorage.getItem(STORAGE_KEYS.monthlyDummySeeded),
       AsyncStorage.getItem(STORAGE_KEYS.shoppingLists),
       AsyncStorage.getItem(STORAGE_KEYS.notes),
     ]);
@@ -258,7 +258,7 @@ export default function SettingsScreen() {
       currency: currencyRaw || null,
       profile: isRecord(parsedProfile) ? parsedProfile : null,
       firstUsed: firstUsedRaw || null,
-      monthlyDummySeeded: seededRaw === "true",
+      // monthlyDummySeeded: seededRaw === "true",
       notes: Array.isArray(parsedNotes) ? parsedNotes : [],
     };
   };
@@ -774,7 +774,7 @@ export default function SettingsScreen() {
             </Text>
 
             <Pressable
-              onPress={() => router.push("/landing?scrollTo=import")}
+              onPress={() => router.push("/?scrollTo=import")}
               style={styles.button}
             >
               <Text style={styles.buttonText}>JSON Import Guide</Text>

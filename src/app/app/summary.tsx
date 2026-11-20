@@ -36,6 +36,7 @@ import {
 } from "@/data/expenses";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { stylesIndex as styles } from "@/styles/index.styles";
+// ---------------------------------
 
 export default function ExpensesView() {
   const { width } = useWindowDimensions();

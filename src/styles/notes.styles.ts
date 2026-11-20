@@ -122,8 +122,10 @@ export const stylesNotes = StyleSheet.create({
   },
   fab: {
     position: 'absolute',
-    bottom: 24,
-    right: 24,
+    // bottom: 20,
+
+    bottom: 0,
+    right: 5,
     // backgroundColor: '#007AFF',
     backgroundColor: '#1aaa00',
 

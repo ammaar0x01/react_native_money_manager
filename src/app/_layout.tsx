@@ -107,7 +107,9 @@ export default function Layout() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isLandingPage = pathname === "/landing";
+  // const isLandingPage = pathname === "/landing";
+  const isLandingPage = pathname === "/";
+
   const isWeb = Platform.OS === "web";
   const isDesktop = isWeb && width >= 768;
   const isWebMobile = isWeb && width < 768;
@@ -142,32 +144,40 @@ export default function Layout() {
 
   // --- Sidebar items for desktop web navigation
   const sidebarNavItems = [
-    {
+    // {
+    //   // label: "Expenses",
+    //   label: "Summary",
+
+    //   path: "/app",
+    //   icon: <Ionicons name="wallet-outline" size={24} color="white" />,
+    // },
+     {
       // label: "Expenses",
       label: "Summary",
 
-      path: "/",
+      path: "/app/",
       icon: <Ionicons name="wallet-outline" size={24} color="white" />,
     },
+
     // { label: 'Expenses', path: '/expenses', icon: <Ionicons name="wallet-outline" size={24} color="white" /> },
     {
       label: "Monthly",
-      path: "/monthly-expenses",
+      path: "/app/monthly-expenses",
       icon: <Ionicons name="calendar-outline" size={24} color="white" />,
     },
     {
       label: "Notes",
-      path: "/notes",
+      path: "/app/notes",
       icon: <Ionicons name="document-text-outline" size={24} color="white" />,
     },
     {
       label: "Profile",
-      path: "/profile",
+      path: "/app/profile",
       icon: <Ionicons name="person-circle-outline" size={24} color="white" />,
     },
     {
       label: "Settings",
-      path: "/settings",
+      path: "/app/settings",
       icon: <Ionicons name="settings-outline" size={24} color="white" />,
     },
   ];
@@ -312,7 +322,7 @@ export default function Layout() {
 
               <TouchableOpacity
                 // onPress={() => router.back()}
-                onPress={() => router.push("/landing" as any)}
+                onPress={() => router.push("/" as any)}
                 style={{ padding: 10, borderRadius: 12 }}
               >
                 <Octicons name="arrow-left" size={22} color="white" />
@@ -357,7 +367,7 @@ export default function Layout() {
               }}
             >
               <Tabs.Screen
-                name="(tabs)/index"
+                name="app/index"
                 options={{
                   // title: "Expenses",
                   title: "Summary",
@@ -370,7 +380,7 @@ export default function Layout() {
               />
 
               <Tabs.Screen
-                name="(tabs)/monthly-expenses"
+                name="app/monthly-expenses"
                 options={{
                   title: "Monthly",
                   tabBarIcon: ({ color }) => (
@@ -380,7 +390,7 @@ export default function Layout() {
               />
 
               <Tabs.Screen
-                name="(tabs)/notes"
+                name="app/notes"
                 options={{
                   title: "Notes",
                   tabBarIcon: ({ color }) => (
@@ -396,7 +406,7 @@ export default function Layout() {
             
 
               <Tabs.Screen
-                name="(tabs)/profile"
+                name="app/profile"
                 options={{
                   title: "Profile",
                   tabBarIcon: ({ color }) => (
@@ -410,7 +420,7 @@ export default function Layout() {
                 />
 
                     <Tabs.Screen
-                name="settings"
+                name="app/settings"
                 options={{
                   title: "Settings",
                   tabBarIcon: ({ color }) => (

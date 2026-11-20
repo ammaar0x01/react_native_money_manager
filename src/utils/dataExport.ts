@@ -13,7 +13,7 @@ export interface BackupData {
   currency: string | null;
   profile: Record<string, unknown> | null;
   firstUsed: string | null;
-  monthlyDummySeeded: boolean;
+  // monthlyDummySeeded: boolean;
   notes: unknown[];
 }
 
@@ -43,7 +43,7 @@ export type ImportData = {
   currency?: string;
   profile?: Record<string, unknown>;
   firstUsed?: string;
-  monthlyDummySeeded?: boolean;
+  // monthlyDummySeeded?: boolean;
   notes?: unknown[];
 };
 
@@ -483,9 +483,9 @@ export const normalizeImport = (parsed: unknown): ImportData => {
     data.firstUsed = source.firstUsed;
   }
 
-  if ("monthlyDummySeeded" in source) {
-    data.monthlyDummySeeded = source.monthlyDummySeeded === true;
-  }
+  // if ("monthlyDummySeeded" in source) {
+  //   data.monthlyDummySeeded = source.monthlyDummySeeded === true;
+  // }
 
   if ("notes" in source && source.notes !== null) {
     if (!Array.isArray(source.notes)) {

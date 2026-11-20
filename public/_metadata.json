@@ -3,9 +3,11 @@
     "app_type": "cross-platform; (Web-app and Android app)",
     
     "started": "2026-10-29",
-    "updated": "2026-10-31",
+    "updated": "2026-11-21",
     "status": "work-in-progress",
-    "version": "1.4.0", 
+    "dev_version": "1.4", 
+    "release_version": "1.1.0", 
+
     "notes": [
         "Expo version: 57", 
         "Sitemap URL: http://localhost:8081/_sitemap"
@@ -21,5 +23,26 @@
         "https://gemini.google.com/app",
         "https://opencode.ai/", 
         "https://lucide.dev/icons/wallet" 
-    ]
+    ], 
+
+
+  "updates": {
+    "1": {
+      "date": "2026-11-21",
+      "release_version": "1.1.0", 
+
+      "additions": [""],
+      "improvements": [""],
+      "removals": [""],
+      "other": [""]
+    },
+
+    "2026-11-21": {
+      "additions": [""],
+      "improvements": [""],
+      "removals": [""],
+      "other": [""]
+    }
+    }
+
 }
