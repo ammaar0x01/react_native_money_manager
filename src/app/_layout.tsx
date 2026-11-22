@@ -434,7 +434,9 @@ export default function Layout() {
               />
 
               {/* === Hidden auxiliary screens so they don't generate bottom tab buttons */}
-              <Tabs.Screen name="landing" options={{ href: null }} />
+              <Tabs.Screen name="index" options={{ href: null }} />
+              <Tabs.Screen name="app/summary" options={{ href: null }} />
+
             </Tabs>
           </View>
         </View>

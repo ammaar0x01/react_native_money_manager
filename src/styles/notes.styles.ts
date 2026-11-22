@@ -120,26 +120,46 @@ export const stylesNotes = StyleSheet.create({
     fontSize: 16,
     color: '#888',
   },
+  // fab: {
+  //   position: 'absolute',
+  //   // bottom: 20,
+
+  //   bottom: 0,
+  //   right: 5,
+  //   // backgroundColor: '#007AFF',
+  //   backgroundColor: '#1aaa00',
+
+  //   width: 56,
+  //   height: 56,
+  //   borderRadius: 28,
+  //   justifyContent: 'center',
+  //   alignItems: 'center',
+  //   shadowColor: '#000',
+  //   shadowOffset: { width: 0, height: 4 },
+  //   shadowOpacity: 0.3,
+  //   shadowRadius: 4,
+  //   elevation: 6,
+  // },
+
+  // newer
   fab: {
     position: 'absolute',
-    // bottom: 20,
-
-    bottom: 0,
-    right: 5,
-    // backgroundColor: '#007AFF',
-    backgroundColor: '#1aaa00',
-
+    right: 20,
+    bottom: 20,
     width: 56,
     height: 56,
     borderRadius: 28,
+    backgroundColor: '#F59E0B',
     justifyContent: 'center',
     alignItems: 'center',
+    elevation: 6,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
-    elevation: 6,
+    zIndex: 40,
   },
+
 
   // --- MODAL
   modalOverlay: {

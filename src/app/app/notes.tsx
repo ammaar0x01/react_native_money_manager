@@ -234,14 +234,6 @@ export default function NotesScreen() {
         />
       )}
 
-      {/* Floating Action Button */}
-      <TouchableOpacity
-        style={styles.fab}
-        activeOpacity={0.8}
-        onPress={openModalForCreate}
-      >
-        <Ionicons name="add" size={28} color="#fff" />
-      </TouchableOpacity>
 
       {/* Add/Edit Modal */}
       <Modal
@@ -296,6 +288,17 @@ export default function NotesScreen() {
     </View>
  
     </ScrollView> 
+
+      {/* Floating Action Button */}
+
+     <TouchableOpacity
+        style={styles.fab}
+        activeOpacity={0.8}
+        onPress={openModalForCreate}
+      >
+        <Ionicons name="add" size={28} color="#fff" />
+      </TouchableOpacity>
+
     </KeyboardAvoidingView>
     </> 
   );
