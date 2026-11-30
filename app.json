@@ -10,7 +10,7 @@
     "userInterfaceStyle": "automatic",
 
     "ios": {
-      "icon": "./assets/icon-splash.png",
+      "icon": "./assets/adaptive-icon.png",
       "bundleIdentifier": "com.amm0x01.moneymanager",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -19,7 +19,7 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#050807",
-        "foregroundImage": "./assets/icon-splash.png"
+        "foregroundImage": "./assets/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.amm0x01.moneymanager"

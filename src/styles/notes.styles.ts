@@ -149,7 +149,9 @@ export const stylesNotes = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F59E0B',
+    // backgroundColor: '#F59E0B',
+    backgroundColor: "#1aaa00",
+
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 6,

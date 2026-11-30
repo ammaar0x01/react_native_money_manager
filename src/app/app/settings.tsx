@@ -775,7 +775,7 @@ export default function SettingsScreen() {
 
             <Pressable
               onPress={() => router.push("/?scrollTo=import")}
-              style={styles.button}
+              // style={styles.button}
             >
               <Text style={styles.buttonText}>JSON Import Guide</Text>
             </Pressable>
@@ -1121,8 +1121,12 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   buttonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    // color: "#FFFFFF",
+    color: "#000000",
+    textDecorationLine: "underline", 
+    marginBottom: 20, 
+
+    fontWeight: "500",
     fontSize: 15,
   },
   container: GlobalStyles.mainContainer,

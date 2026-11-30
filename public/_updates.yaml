@@ -1,0 +1,31 @@
+name: "Yet Another Markup Langauge"
+name_alt: "YAML Ain't Markup Language"
+
+updates:
+  "1":
+    date: "2026-11-22"
+    dev_release_version: "1.5"
+    release_version: "1.1.0"
+    additions:
+      - "Added yearly summary to the Profile Page"
+    improvements:
+      - "Moved 'add new note' button to the bottom-right corner"
+      - "Improved the Hero Section on the Landing Page"
+    removals:
+      - ""
+    other:
+      - ""
+  "2":
+    date: "2026-11-dd"
+    dev_release_version: "1.6"
+    release_version: "1.1.0"
+    additions:
+      - ""
+    improvements:
+      - ""
+    removals:
+      - ""
+    other:
+      - ""
+
+# --- END --------------------------------------------
