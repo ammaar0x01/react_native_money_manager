@@ -717,7 +717,8 @@ export default function SettingsScreen() {
     }
   };
 
-  return (
+ 
+return (
     <>
       <Head>
         <title>Settings</title>
@@ -750,7 +751,10 @@ export default function SettingsScreen() {
             </Text>
 
             <Pressable
-              style={styles.comboboxTrigger}
+              style={({ pressed }) => [
+                styles.comboboxTrigger,
+                pressed && styles.buttonPressed,
+              ]}
               onPress={() => setModalVisible(true)}
             >
               <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -773,18 +777,59 @@ export default function SettingsScreen() {
               be imported.
             </Text>
 
-            <Pressable
-              onPress={() => router.push("/?scrollTo=import")}
-              // style={styles.button}
-            >
-              <Text style={styles.buttonText}>JSON Import Guide</Text>
-            </Pressable>
-
-            <View style={styles.actionButtonsRow}>
+            {/* Import JSON + JSON Import Guide Side-by-Side */}
+            <View style={styles.importActionsRow}>
               <Pressable
-                style={[
+                style={({ pressed }) => [
+                  styles.importButton,
+                  importing && styles.buttonDisabled,
+                  pressed && styles.buttonPressed,
+                ]}
+                onPress={handleImportData}
+                disabled={importing}
+              >
+                {importing ? (
+                  <ActivityIndicator color="#1F2937" size="small" />
+                ) 
+                : null 
+                //  (
+                //   <Ionicons
+                //     name="cloud-upload-outline"
+                //     size={18}
+                //     color="#1F2937"
+                //     style={{ marginRight: 8 }}
+                //   />
+                // )
+                }
+                <Text style={styles.importButtonText}>
+                  {importing ? "Importing…" : "Import JSON"}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                style={({ pressed }) => [
+                  styles.guideButton,
+                  pressed && styles.buttonPressed,
+                ]}
+                onPress={() => router.push("/?scrollTo=import")}
+              >
+                {/* <Ionicons
+                  name="book-outline"
+                  size={17}
+                  color="#15803D"
+                  style={{ marginRight: 7 }}
+                /> */}
+                <Text style={styles.guideButtonText}>Import Guide</Text>
+              </Pressable>
+            </View>
+
+            {/* Full-Width Export Section Beneath */}
+            <View style={styles.exportSectionContainer}>
+              <Pressable
+                style={({ pressed }) => [
                   styles.exportButton,
                   exporting && styles.buttonDisabled,
+                  pressed && styles.buttonPressed,
                 ]}
                 onPress={() => setExportModalVisible(true)}
                 disabled={exporting}
@@ -793,7 +838,10 @@ export default function SettingsScreen() {
                   <ActivityIndicator color="#FFFFFF" size="small" />
                 ) : (
                   <Ionicons
-                    name="download-outline"
+                    name="share-outline"
+                    // name="arrow-up-circle-outline"
+                    // name="cloud-upload-outline"
+
                     size={18}
                     color="#FFFFFF"
                     style={{ marginRight: 8 }}
@@ -803,29 +851,6 @@ export default function SettingsScreen() {
                   {exporting ? "Exporting…" : "Export Data"}
                 </Text>
               </Pressable>
-
-              <Pressable
-                style={[
-                  styles.importButton,
-                  importing && styles.buttonDisabled,
-                ]}
-                onPress={handleImportData}
-                disabled={importing}
-              >
-                {importing ? (
-                  <ActivityIndicator color="#1F2937" size="small" />
-                ) : (
-                  <Ionicons
-                    name="cloud-upload-outline"
-                    size={18}
-                    color="#1F2937"
-                    style={{ marginRight: 8 }}
-                  />
-                )}
-                <Text style={styles.importButtonText}>
-                  {importing ? "Importing…" : "Import JSON"}
-                </Text>
-              </Pressable>
             </View>
 
             {/* Cloud & Email Backup Integrations (Cross-Platform) */}
@@ -833,9 +858,10 @@ export default function SettingsScreen() {
               <Text style={styles.cloudSubheading}>Cloud & Remote Backup</Text>
               <View style={styles.cloudButtonsRow}>
                 <Pressable
-                  style={[
+                  style={({ pressed }) => [
                     styles.cloudOptionButton,
                     cloudActionLoading && styles.buttonDisabled,
+                    pressed && styles.buttonPressed,
                   ]}
                   onPress={handleUploadToCloud}
                   disabled={cloudActionLoading}
@@ -850,9 +876,10 @@ export default function SettingsScreen() {
                 </Pressable>
 
                 <Pressable
-                  style={[
+                  style={({ pressed }) => [
                     styles.cloudOptionButton,
                     cloudActionLoading && styles.buttonDisabled,
+                    pressed && styles.buttonPressed,
                   ]}
                   onPress={handleSendEmailBackup}
                   disabled={cloudActionLoading}
@@ -1102,33 +1129,10 @@ export default function SettingsScreen() {
     </>
   );
 }
+// =======================================================
+
 
 const styles = StyleSheet.create({
-  button: {
-    backgroundColor: "#111827",
-    paddingHorizontal: 30,
-    paddingVertical: 15,
-    marginBottom: 15,
-    borderRadius: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "flex-start",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  buttonText: {
-    // color: "#FFFFFF",
-    color: "#000000",
-    textDecorationLine: "underline", 
-    marginBottom: 20, 
-
-    fontWeight: "500",
-    fontSize: 15,
-  },
   container: GlobalStyles.mainContainer,
   scrollContent: GlobalStyles.scrollContent,
   contentWrapper: {
@@ -1197,23 +1201,10 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#D97706",
   },
-  actionButtonsRow: {
+  importActionsRow: {
     flexDirection: "row",
-    gap: 12,
-  },
-  exportButton: {
-    flex: 1,
-    flexDirection: "row",
-    justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#1aaa00",
-    paddingVertical: 14,
-    borderRadius: 12,
-  },
-  exportButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
-    fontSize: 15,
+    gap: 12,
   },
   importButton: {
     flex: 1,
@@ -1222,12 +1213,51 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#F3F4F6",
     paddingVertical: 14,
+    paddingHorizontal: 12,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "#E5E7EB",
   },
   importButtonText: {
     color: "#1F2937",
+    fontWeight: "700",
+    fontSize: 14,
+  },
+  guideButton: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#F0FDF4",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#BBF7D0",
+  },
+  guideButtonText: {
+    color: "#15803D",
+    fontWeight: "700",
+    fontSize: 14,
+  },
+  exportSectionContainer: {
+    marginTop: 14,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: "#F3F4F6",
+  },
+  exportButton: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#1aaa00",
+    paddingVertical: 15,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+  },
+  exportButtonText: {
+    color: "#FFFFFF",
     fontWeight: "700",
     fontSize: 15,
   },
@@ -1255,7 +1285,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F9FAFB",
     borderWidth: 1,
     borderColor: "#E5E7EB",
-    paddingVertical: 10,
+    paddingVertical: 11,
     borderRadius: 10,
   },
   cloudButtonText: {
@@ -1265,6 +1295,9 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: {
     opacity: 0.65,
+  },
+  buttonPressed: {
+    opacity: 0.85,
   },
   formatNote: {
     flexDirection: "row",

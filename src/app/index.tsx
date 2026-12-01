@@ -513,7 +513,7 @@ function LandingScreen() {
 
           {/* Footer */}
           <View style={styles.footer}>
-            <Text style={styles.footerText}>© 2026 Notes Workspace</Text>
+            <Text style={styles.footerText}>© 2026 Money Manager</Text>
             <Text style={styles.footerText}>Built with React Native & Expo</Text>
 
             <HoverPressable

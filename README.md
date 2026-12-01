@@ -1,8 +1,8 @@
 # Money Manager
 
 - Started:           2026-10-29
-- Updated:           2026-11-30
-- Dev Version:       1.5
+- Updated:           2026-12-01
+- Dev Version:       1.6
 - Release Version:   1.1.0
 - Status:            DONE
 ---

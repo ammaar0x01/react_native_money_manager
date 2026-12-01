@@ -928,8 +928,13 @@ const resizeImageForWeb = (dataUri: string): Promise<string> =>
   });
 
 export default function ProfileView() {
+  // const { width } = useWindowDimensions();
+  // const horizontalPadding = width >= 768 ? 40 : 20;
+
   const { width } = useWindowDimensions();
-  const horizontalPadding = width >= 768 ? 40 : 20;
+const horizontalPadding = width >= 768 ? 40 : 20;
+const isCompact = width < 640; // phone / < sm breakpoint
+
 
   const [profile, setProfile] = useState<ProfileData>(createDefaultProfile);
   const [firstUsedAt, setFirstUsedAt] = useState<string>("");
@@ -1521,7 +1526,7 @@ export default function ProfileView() {
               </View>
             </Pressable>
 
-            {isExpanded && (
+            {/* {isExpanded && (
               <View style={yearlyStyles.accordionBody}>
                 <View style={yearlyStyles.statsGrid}>
                   <View style={yearlyStyles.statBox}>
@@ -1552,7 +1557,61 @@ export default function ProfileView() {
                   </View>
                 )}
               </View>
-            )}
+            )} */}
+
+{isExpanded && (
+  <View style={yearlyStyles.accordionBody}>
+    <View
+      style={[
+        yearlyStyles.statsGrid,
+        isCompact && yearlyStyles.statsGridCompact,
+      ]}
+    >
+      <View
+        style={[
+          yearlyStyles.statBox,
+          isCompact && yearlyStyles.statBoxCompact,
+        ]}
+      >
+        <Text style={yearlyStyles.statLabel}>Transactions</Text>
+        <Text style={yearlyStyles.statValue}>{item.count}</Text>
+      </View>
+
+      <View
+        style={[
+          yearlyStyles.statBox,
+          isCompact && yearlyStyles.statBoxCompact,
+        ]}
+      >
+        <Text style={yearlyStyles.statLabel}>Months</Text>
+        <Text style={yearlyStyles.statValue}>{item.monthsTracked}</Text>
+      </View>
+
+      <View
+        style={[
+          yearlyStyles.statBox,
+          isCompact && yearlyStyles.statBoxCompact,
+        ]}
+      >
+        <Text style={yearlyStyles.statLabel}>Avg / mo</Text>
+        <Text style={yearlyStyles.statValue}>
+          {currencySymbol} {formatCompactAmount(item.averagePerMonth)}
+        </Text>
+      </View>
+    </View>
+
+    {item.topCategory && (
+      <View style={yearlyStyles.topCatPill}>
+        <Text style={yearlyStyles.topCatLabel}>Top category</Text>
+        <Text style={yearlyStyles.topCatValue}>
+          {item.topCategory.label} · {currencySymbol}{" "}
+          {formatCompactAmount(item.topCategory.total)}
+        </Text>
+      </View>
+    )}
+  </View>
+)}
+
           </View>
         );
       })}
@@ -1716,6 +1775,36 @@ export default function ProfileView() {
 }
 
 const yearlyStyles = StyleSheet.create({
+
+  // newer -------------------
+statsGrid: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  gap: 10,
+},
+statsGridCompact: {
+  flexDirection: "column",
+  gap: 8,
+},
+statBox: {
+  flex: 1,
+  paddingVertical: 12,
+  paddingHorizontal: 14,
+  borderRadius: 10,
+  // backgroundColor: "#090e0b",
+  borderWidth: 1,
+  borderColor: "rgba(255, 255, 255, 0.08)",
+},
+statBoxCompact: {
+  flex: undefined,
+  width: "100%",
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "space-between",
+},
+
+  // ------------------------
+
   sectionCardDark: {
     // backgroundColor: "#0b120d",
     backgroundColor: "#0B1F16",
@@ -1800,20 +1889,20 @@ const yearlyStyles = StyleSheet.create({
     borderTopColor: "rgba(149, 243, 118, 0.16)",
     gap: 14,
   },
-  statsGrid: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    gap: 10,
-  },
-  statBox: {
-    flex: 1,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-    // backgroundColor: "#090e0b",
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
-  },
+  // statsGrid: {
+  //   flexDirection: "row",
+  //   justifyContent: "space-between",
+  //   gap: 10,
+  // },
+  // statBox: {
+  //   flex: 1,
+  //   paddingVertical: 12,
+  //   paddingHorizontal: 12,
+  //   borderRadius: 10,
+  //   // backgroundColor: "#090e0b",
+  //   borderWidth: 1,
+  //   borderColor: "rgba(255, 255, 255, 0.08)",
+  // },
   statValue: {
     fontSize: 14,
     fontWeight: "700",

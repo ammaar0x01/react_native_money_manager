@@ -4,11 +4,9 @@
     "slug": "money-manager",
     "version": "1.1.0",
     "orientation": "portrait",
-
     "icon": "./assets/adaptive-icon.png",
     "scheme": "money-manager",
     "userInterfaceStyle": "automatic",
-
     "ios": {
       "icon": "./assets/adaptive-icon.png",
       "bundleIdentifier": "com.amm0x01.moneymanager",
@@ -22,7 +20,8 @@
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.amm0x01.moneymanager"
+      "package": "com.amm0x01.moneymanager",
+      "allowBackup": false
     },
     "web": {
       "output": "static",
@@ -44,7 +43,8 @@
         }
       ],
       "expo-font",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-mail-composer"
     ],
     "experiments": {
       "typedRoutes": true,

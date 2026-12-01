@@ -114,6 +114,8 @@ export const stylesNotes = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingBottom: 50,
+    paddingTop: 50,
+
   },
   emptyText: {
     marginTop: 12,
