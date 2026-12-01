@@ -15,9 +15,24 @@ updates:
       - ""
     other:
       - ""
+
   "2":
-    date: "2026-11-dd"
+    date: "2026-12-01"
     dev_release_version: "1.6"
+    release_version: "1.1.0"
+    additions:
+      - "Added links to web-app and repo in the Settings Page"
+    improvements:
+      - "Resolved issues with virtual keyboards on Phone app"
+      - "Improved the search feature on Month-expenses Page"
+    removals:
+      - ""
+    other:
+      - ""
+
+  "3":
+    date: "2026-12-dd"
+    dev_release_version: "1.7"
     release_version: "1.1.0"
     additions:
       - ""

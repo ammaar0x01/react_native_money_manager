@@ -208,7 +208,7 @@ export default function Layout() {
           >
             <TouchableOpacity
               onPress={() => { 
-                router.push("/landing" as any)
+                router.push("/" as any)
                 setMobileMenuOpen(false)
 
               }}

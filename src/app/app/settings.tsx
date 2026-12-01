@@ -12,6 +12,7 @@ import {
   TextInput,
   useWindowDimensions,
   View,
+   Linking,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -35,6 +36,13 @@ import {
 import { GlobalStyles } from "@/global.styles";
 import { router } from "expo-router";
 import Head from "expo-router/head";
+// =======================================================
+
+
+const WEB_APP_URL = "https://moneymanagerrn.vercel.app/"; 
+const REPO_URL = "https://github.com/ammaar0x01/react_native_money_manager";
+const GITHUB_URL = "https://github.com/ammaar0x01/";
+
 
 // Expanded list of global currencies
 const ALL_CURRENCIES = [
@@ -117,6 +125,8 @@ export const checkAndPromptWeeklyBackup = async (
 };
 // ---------------------------------
 
+
+// === MAIN
 export default function SettingsScreen() {
   const { width } = useWindowDimensions();
   const horizontalPadding = width >= 768 ? 40 : 20;
@@ -502,107 +512,6 @@ export default function SettingsScreen() {
     });
   };
 
-  // const handleImportData = async () => {
-  //     setImporting(true);
-
-  //     try {
-  //       const result = await DocumentPicker.getDocumentAsync({
-  //         type: ["application/json", "*/*"],
-  //         copyToCacheDirectory: false,
-  //       });
-
-  //       if (result.canceled || !result.assets[0]) return;
-
-  //       const fileAsset = result.assets[0];
-  //       let fileUri = fileAsset.uri;
-
-  //       // On Android, content:// URIs must be copied to documentDirectory to be readable
-  //       if (Platform.OS === "android") {
-  //         const fileName = fileAsset.name || `import_${Date.now()}.json`;
-  //         const localDestination = `${FileSystem.documentDirectory}${fileName}`;
-
-  //         const fileInfo = await FileSystem.getInfoAsync(localDestination);
-  //         if (fileInfo.exists) {
-  //           await FileSystem.deleteAsync(localDestination);
-  //         }
-
-  //         await FileSystem.copyAsync({
-  //           from: fileUri,
-  //           to: localDestination,
-  //         });
-
-  //         fileUri = localDestination;
-  //       }
-
-  //       const fileContent = await FileSystem.readAsStringAsync(fileUri, {
-  //         encoding: FileSystem.EncodingType.UTF8,
-  //       });
-
-  //       let parsedData: unknown;
-  //       try {
-  //         parsedData = JSON.parse(fileContent);
-  //       } catch {
-  //         throw new Error("The selected file is not valid JSON.");
-  //       }
-
-  //       // 1. Validate and normalize the imported data (schema checks & sequential IDs)
-  //       const data = normalizeImport(parsedData);
-
-  //       if (!(await confirmImport(data))) return;
-
-  //       const writes: [string, string][] = [];
-
-  //       if (data.expenses !== undefined) {
-  //         writes.push([STORAGE_KEYS.expenses, JSON.stringify(data.expenses)]);
-  //       }
-
-  //       if (data.monthlyBudget !== undefined) {
-  //         writes.push([STORAGE_KEYS.monthlyBudget, String(data.monthlyBudget)]);
-  //       }
-
-  //       if (data.currency !== undefined) {
-  //         writes.push([STORAGE_KEYS.currency, data.currency]);
-  //       }
-
-  //       if (data.profile !== undefined) {
-  //         writes.push([STORAGE_KEYS.profile, JSON.stringify(data.profile)]);
-  //       }
-
-  //       if (data.firstUsed !== undefined) {
-  //         writes.push([STORAGE_KEYS.firstUsed, data.firstUsed]);
-  //       }
-
-  //       if (data.notes !== undefined) {
-  //         writes.push([STORAGE_KEYS.notes, JSON.stringify(data.notes)]);
-  //       }
-
-  //       if (writes.length === 0) {
-  //         throw new Error("The backup does not contain anything to import.");
-  //       }
-
-  //       // 2. Save directly to AsyncStorage so all views load the restored data on focus/reload
-  //       await AsyncStorage.multiSet(writes);
-
-  //       if (data.currency !== undefined) {
-  //         setCurrentCurrency(data.currency);
-  //       }
-
-  //       notify(
-  //         "Import complete",
-  //         "Your backup was restored successfully. Reopen your expense pages to see the updated data."
-  //       );
-  //     } catch (error) {
-  //       console.error("Import failed:", error);
-  //       notify(
-  //         "Import failed",
-  //         error instanceof Error ? error.message : "Unable to read or parse the selected file."
-  //       );
-  //     } finally {
-  //       setImporting(false);
-  //     }
-  //   };
-
-  // newer
   const handleImportData = async () => {
     setImporting(true);
 
@@ -717,7 +626,28 @@ export default function SettingsScreen() {
     }
   };
 
+
+  // ---newer
+  const openExternalLink = async (url: string, label: string) => {
+  try {
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    const supported = await Linking.canOpenURL(url);
+    if (supported) {
+      await Linking.openURL(url);
+    } else {
+      Alert.alert("Cannot open link", `Unable to open ${label}: ${url}`);
+    }
+  } catch (error) {
+    console.error(`Failed to open ${label}`, error);
+    Alert.alert("Link error", `Could not open ${label}. Please try again.`);
+  }
+};
  
+  // -------------------------------------------------------
 return (
     <>
       <Head>
@@ -908,6 +838,98 @@ return (
             </View>
           </View>
 
+{/* App & Repository Links Section */}
+<View style={styles.sectionCard}>
+  <View style={styles.sectionHeaderRow}>
+    <Text style={styles.sectionTitle}>Web-App & Source Code</Text>
+  </View>
+  <Text style={styles.sectionDesc}>
+    Access the web version from any browser or inspect the open-source codebase
+    on GitHub.
+  </Text>
+
+  <View style={styles.linksList}>
+    {/* --- link1 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(WEB_APP_URL, "Web App")}
+      accessibilityRole="link"
+      accessibilityLabel="Open Web App"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#DCFCE7" }]}>
+        <Ionicons name="globe-outline" size={20} color="#15803D" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>Web App</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {/* {WEB_APP_URL.replace(/^https?:\/\//, "")} */}
+          {WEB_APP_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+    </Pressable>
+
+    {/* --- link2 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        styles.linkRowItemLast,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(REPO_URL, "GitHub Repository")}
+      accessibilityRole="link"
+      accessibilityLabel="Open GitHub Repository"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#F3F4F6" }]}>
+        <Ionicons name="logo-github" size={20} color="#111827" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>GitHub Repository</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {REPO_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+    </Pressable>
+
+    {/* --- link3 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        styles.linkRowItemLast,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(GITHUB_URL, "GitHub Profile")}
+      accessibilityRole="link"
+      accessibilityLabel="Open GitHub Profile"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#F3F4F6" }]}>
+        <Ionicons name="logo-github" size={20} color="#111827" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>GitHub Profile</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {GITHUB_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+      {/* <Ionicons name="arrow-forward-outline" size={18} color="#6B7280" /> */}
+      {/* <Ionicons name="chevron-forward" size={18} color="#6B7280" /> */}
+    </Pressable>
+  </View>
+</View>
+
+
+{/* === MODALS === */}
           {/* Currency Selection Modal */}
           <Modal
             animationType="slide"
@@ -1133,6 +1155,50 @@ return (
 
 
 const styles = StyleSheet.create({
+  // --- newer 
+linksList: {
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 12,
+    backgroundColor: "#F9FAFB",
+    overflow: "hidden",
+  },
+  linkRowItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E7EB",
+    gap: 12,
+  },
+  linkRowItemLast: {
+    borderBottomWidth: 0,
+  },
+  linkIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  linkTextGroup: {
+    flex: 1,
+  },
+  linkTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: "#111827",
+  },
+  linkSubtitle: {
+    fontSize: 12,
+    color: "#6B7280",
+    marginTop: 2,
+  },
+
+  // ---
+
+
   container: GlobalStyles.mainContainer,
   scrollContent: GlobalStyles.scrollContent,
   contentWrapper: {

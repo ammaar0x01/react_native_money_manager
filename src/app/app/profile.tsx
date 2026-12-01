@@ -1302,7 +1302,7 @@ const isCompact = width < 640; // phone / < sm breakpoint
       </Head>
 
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={[styles.outerContainer, { paddingHorizontal: horizontalPadding }]}
       >
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -1573,7 +1573,9 @@ const isCompact = width < 640; // phone / < sm breakpoint
           isCompact && yearlyStyles.statBoxCompact,
         ]}
       >
-        <Text style={yearlyStyles.statLabel}>Transactions</Text>
+        <Text style={yearlyStyles.statLabel}>
+          {item.count === 1 ? "Transaction" : "Transactions"}
+        </Text>
         <Text style={yearlyStyles.statValue}>{item.count}</Text>
       </View>
 
@@ -1583,7 +1585,9 @@ const isCompact = width < 640; // phone / < sm breakpoint
           isCompact && yearlyStyles.statBoxCompact,
         ]}
       >
-        <Text style={yearlyStyles.statLabel}>Months</Text>
+        <Text style={yearlyStyles.statLabel}>
+          {item.monthsTracked === 1 ? "Month" : "Months"}
+        </Text>
         <Text style={yearlyStyles.statValue}>{item.monthsTracked}</Text>
       </View>
 
@@ -1611,6 +1615,7 @@ const isCompact = width < 640; // phone / < sm breakpoint
     )}
   </View>
 )}
+
 
           </View>
         );
@@ -1663,53 +1668,62 @@ const isCompact = width < 640; // phone / < sm breakpoint
           onRequestClose={closeNameEditor}
         >
           <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : undefined}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
             style={styles.sheetOverlay}
           >
-            <View style={styles.sheetCard}>
-              <View style={styles.sheetHandle} />
-
-              <Text style={styles.sheetTitle}>Edit username</Text>
-              <Text style={styles.sheetSubtitle}>
-                This is the name shown on your profile. It is stored on this device.
-              </Text>
-
-              <TextInput
-                style={[styles.nameInput, nameError ? styles.nameInputInvalid : null]}
-                value={nameDraft}
-                onChangeText={handleNameChange}
-                placeholder="Your name"
-                placeholderTextColor="#9CA3AF"
-                maxLength={MAX_USERNAME_LENGTH}
-                autoFocus
-                selectTextOnFocus
-                autoCapitalize="words"
-                autoCorrect={false}
-                returnKeyType="done"
-                onSubmitEditing={handleSaveName}
-                editable={!nameSaving}
-                accessibilityLabel="Username"
-              />
-
-              {nameError ? <Text style={styles.nameInputError}>{nameError}</Text> : null}
-
-              <Pressable
-                style={[styles.sheetPrimary, nameSaving && styles.sheetPrimaryDisabled]}
-                onPress={handleSaveName}
-                disabled={nameSaving}
-                accessibilityRole="button"
-                accessibilityLabel="Save username"
+            <View style={[styles.sheetCard, { maxHeight: "90%" }]}>
+              <ScrollView
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
               >
-                {nameSaving ? (
-                  <ActivityIndicator color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.sheetPrimaryText}>Save name</Text>
-                )}
-              </Pressable>
+                <View style={styles.sheetHandle} />
 
-              <Pressable style={styles.sheetCancel} onPress={closeNameEditor} disabled={nameSaving}>
-                <Text style={styles.sheetCancelText}>Cancel</Text>
-              </Pressable>
+                <Text style={styles.sheetTitle}>Edit username</Text>
+                <Text style={styles.sheetSubtitle}>
+                  This is the name shown on your profile. It is stored on this device.
+                </Text>
+
+                <TextInput
+                  style={[styles.nameInput, nameError ? styles.nameInputInvalid : null]}
+                  value={nameDraft}
+                  onChangeText={handleNameChange}
+                  placeholder="Your name"
+                  placeholderTextColor="#9CA3AF"
+                  maxLength={MAX_USERNAME_LENGTH}
+                  autoFocus
+                  selectTextOnFocus
+                  autoCapitalize="words"
+                  autoCorrect={false}
+                  returnKeyType="done"
+                  onSubmitEditing={handleSaveName}
+                  editable={!nameSaving}
+                  accessibilityLabel="Username"
+                />
+
+                {nameError ? <Text style={styles.nameInputError}>{nameError}</Text> : null}
+
+                <Pressable
+                  style={[styles.sheetPrimary, nameSaving && styles.sheetPrimaryDisabled]}
+                  onPress={handleSaveName}
+                  disabled={nameSaving}
+                  accessibilityRole="button"
+                  accessibilityLabel="Save username"
+                >
+                  {nameSaving ? (
+                    <ActivityIndicator color="#FFFFFF" />
+                  ) : (
+                    <Text style={styles.sheetPrimaryText}>Save name</Text>
+                  )}
+                </Pressable>
+
+                <Pressable
+                  style={styles.sheetCancel}
+                  onPress={closeNameEditor}
+                  disabled={nameSaving}
+                >
+                  <Text style={styles.sheetCancelText}>Cancel</Text>
+                </Pressable>
+              </ScrollView>
             </View>
           </KeyboardAvoidingView>
         </Modal>
